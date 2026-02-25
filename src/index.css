@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Press Start 2P', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-emerald-950 text-white min-h-screen;
+    image-rendering: pixelated;
+  }
+
+  /* Remove default rounding */
+  * {
+    border-radius: 0 !important;
+  }
+}
+
+@layer components {
+  .rpg-panel {
+    @apply bg-emerald-900 border-4 border-black box-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    padding: 1rem;
+    position: relative;
+  }
+
+  .rpg-panel-header {
+    @apply bg-emerald-700 border-b-4 border-black -mx-4 -mt-4 mb-4 px-4 py-2 text-sm;
+  }
+
+  .rpg-button {
+    @apply bg-emerald-700 border-4 border-black px-4 py-2 hover:bg-emerald-600 active:translate-y-1 active:shadow-none transition-all duration-75 text-xs tracking-tighter shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+  }
+
+  .rpg-input {
+    @apply bg-emerald-950 border-4 border-black p-2 text-white text-xs focus:outline-none focus:border-emerald-500 w-full;
+  }
+
+  .rpg-select {
+    @apply bg-emerald-950 border-4 border-black p-2 text-white text-xs focus:outline-none focus:border-emerald-500 w-full appearance-none;
+  }
+
+  .rpg-badge {
+    @apply bg-emerald-600 border-2 border-black px-2 py-1 text-[8px] uppercase font-bold;
+  }
+
+  .rpg-dialog {
+    @apply fixed inset-0 flex items-center justify-center z-50 bg-black/50;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+    background: #061a10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0a3d24;
+    border: 3px solid #000;
+  }
+}
+
+.pixel-border {
+  border-image-slice: 2;
+  border-image-width: 2;
+  border-image-outset: 0;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.shadow-glow {
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+@keyframes shadow-pulse {
+  0% { text-shadow: 0 0 5px rgba(16, 185, 129, 0.5); }
+  50% { text-shadow: 0 0 15px rgba(16, 185, 129, 0.8); }
+  100% { text-shadow: 0 0 5px rgba(16, 185, 129, 0.5); }
+}
+
+.text-glow-pulse {
+  animation: shadow-pulse 2s infinite;
+}
